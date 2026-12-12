@@ -3,6 +3,7 @@ import ProductCard from "./components/ProductCard";
 
 const App = () => {
   const [productsData, setProductsData] = useState([]);
+  const [show, setShow] = useState(false)
 
   let getProducts = async () => {
     let response = await fetch("https://fakestoreapi.com/products");
@@ -30,9 +31,16 @@ const App = () => {
         Explore our products
       </p>
 
+     <button
+        onClick={() => setShow(true)}
+        className='bg-blue-700 p-4 text-white rounded-xl mb-5 cursor-pointer'
+      >
+        Show Products
+      </button>
+
       <div className="flex flex-wrap justify-center gap-6">
 
-        {productsData.map((val) => {
+        {show && productsData.map((val) => {
           return (
             <ProductCard
               key={val.id}
