@@ -11,6 +11,7 @@ const Register = ({ setToggle, setUsers }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setUsers((prev) => [...prev, formData]);
+
     setFormData({
       name: "",
       email: "",
@@ -20,57 +21,94 @@ const Register = ({ setToggle, setUsers }) => {
   };
 
   return (
-    <div className="bg-white w-90 p-6 rounded-xl flex flex-col gap-4">
-      <h1>Register</h1>
+    <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-md">
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" action="">
-        <input
-          value={formData.name}
-          required
-          name="name"
-          onChange={handleChange}
-          className="p-2 border border-gray-400 rounded"
-          type="text"
-          placeholder="Name"
+      <h1 className="text-2xl font-bold text-gray-800 text-center mb-6">
+        Create Account
+      </h1>
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Full Name
+          </label>
+
+          <input
+            value={formData.name}
+            required
+            name="name"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="text"
+            placeholder="Enter your name"
           />
+        </div>
 
-        <input
-          value={formData.email}
-          required
-          name="email"
-          onChange={handleChange}
-          className="p-2 border border-gray-400 rounded"
-          type="text"
-          placeholder="Email"
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Email Address
+          </label>
+
+          <input
+            value={formData.email}
+            required
+            name="email"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="email"
+            placeholder="Enter your email"
           />
+        </div>
 
-        <input
-          value={formData.password}
-          required
-          name="password"
-          onChange={handleChange}
-          className="p-2 border border-gray-400 rounded"
-          type="password"
-          placeholder="Password"
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Password
+          </label>
+
+          <input
+            value={formData.password}
+            required
+            name="password"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="password"
+            placeholder="Enter your password"
           />
+        </div>
 
-        <input
-          value={formData.image}
-          required
-          name="image"
-          onChange={handleChange}
-          className="p-2 border border-gray-400 rounded"
-          type="url"
-          placeholder="image"
-        />
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Profile Image URL
+          </label>
 
-        <button className="p-2 bg-blue-600 text-white rounded">Register</button>
+          <input
+            value={formData.image}
+            required
+            name="image"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="url"
+            placeholder="Paste image URL"
+          />
+        </div>
+
+        <button className="w-full p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
+          Register
+        </button>
+
       </form>
 
-      <p>Already have an Account?{" "} <span onClick={() => setToggle((prev) => !prev)} className="text-blue-600 cursor-pointer">
+      <p className="text-center text-sm text-gray-600 mt-6">
+        Already have an account?{" "}
+        <span
+          onClick={() => setToggle((prev) => !prev)}
+          className="text-blue-600 font-semibold cursor-pointer hover:underline"
+        >
           Login here
-        </span> </p>
-        
+        </span>
+      </p>
+
     </div>
   );
 };

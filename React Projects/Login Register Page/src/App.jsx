@@ -8,13 +8,28 @@ const App = () => {
   const [users, setUsers] = useState([]);
 
   return (
-    <div className="bg-gray-300 h-screen">
-      <Register setUsers={setUsers} setToggle={setToggle} />
+    <div className="min-h-screen bg-gray-100 px-5 py-10">
 
-      <div className="flex gap-4">
-        {users.map((elem) => (
-          <Usercard user={elem} />
-        ))}
+      <div className="max-w-6xl mx-auto">
+
+        <h1 className="text-3xl font-bold text-center text-gray-800 mb-8">
+          User Management
+        </h1>
+
+        <div className="flex justify-center mb-12">
+          <Register setUsers={setUsers} setToggle={setToggle} />
+        </div>
+
+        <h2 className="text-2xl font-semibold text-gray-800 mb-6">
+          Registered Users ({users.length})
+        </h2>
+
+        <div className="flex flex-wrap justify-center md:justify-start gap-6">
+          {users.map((elem, index) => (
+            <Usercard user={elem} key={index} />
+          ))}
+        </div>
+
       </div>
     </div>
   );

@@ -2,26 +2,58 @@ import React from "react";
 
 const Login = ({ setToggle }) => {
   return (
-    <div className="bg-white w-90 p-6 rounded-xl flex flex-col gap-4">
-      <h1>Login</h1>
+    <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-md">
 
-      <form className="flex flex-col gap-4" action="">
-        <input className="p-2 border border-gray-400 rounded"
-          type="text"
-          placeholder="Email"/>
+      <h1 className="text-2xl font-bold text-gray-800 text-center mb-2">
+        Welcome Back
+      </h1>
 
-        <input
-          className="p-2 border border-gray-400 rounded"
-          type="text"
-          placeholder="Password"/>
+      <p className="text-gray-500 text-sm text-center mb-6">
+        Login to your account
+      </p>
 
-        <button className="p-2 bg-blue-600 text-white rounded">Login</button>
+      <form className="flex flex-col gap-4">
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Email Address
+          </label>
+
+          <input
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="email"
+            placeholder="Enter your email"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Password
+          </label>
+
+          <input
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="password"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <button className="p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
+          Login
+        </button>
+
       </form>
 
-      <p>Didn't have an Account?{" "} <span onClick={() => setToggle((prev) => !prev)} className="text-blue-600 cursor-pointer">
+      <p className="text-center text-sm text-gray-600 mt-6">
+        Don't have an account?{" "}
+        <span
+          onClick={() => setToggle((prev) => !prev)}
+          className="text-blue-600 font-semibold cursor-pointer hover:underline"
+        >
           Register here
-        </span></p>
-        
+        </span>
+      </p>
+
     </div>
   );
 };

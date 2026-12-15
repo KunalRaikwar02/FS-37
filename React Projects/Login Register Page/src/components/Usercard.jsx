@@ -1,18 +1,32 @@
+
 import React from "react";
 
 const Usercard = ({ user }) => {
   return (
-    <div className="p-4 flex flex-col gap-4 border-gray-400 border rounded bg-white">
-      <div className="w-50 h-50 rounded overflow-hidden">
-        <img className="h-full w-full" src={user.image} alt="" />
+    <div className="w-full sm:w-64 bg-white p-5 rounded-xl shadow-md border border-gray-200">
+
+      <div className="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-blue-500">
+        <img
+          className="h-full w-full object-cover"
+          src={user.image}
+          alt={user.name}
+        />
       </div>
 
-      <div>
-        <h1>{user.name}</h1>
-        <p>{user.email}</p>
+      <div className="text-center mt-4">
+        <h1 className="text-lg font-bold text-gray-800">
+          {user.name}
+        </h1>
+
+        <p className="text-sm text-gray-500 mt-1 break-all">
+          {user.email}
+        </p>
       </div>
-      
-      <button>Delete</button>
+
+      <button className="w-full mt-5 p-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition">
+        Delete
+      </button>
+
     </div>
   );
 };
