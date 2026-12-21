@@ -17,6 +17,9 @@ const Register = ({ setToggle, setUsers }) => {
       email: "",
       password: "",
       image: "",
+      phone: "",
+      college: "",
+      course: "",
     });
   };
 
@@ -91,6 +94,58 @@ const Register = ({ setToggle, setUsers }) => {
             type="url"
             placeholder="Paste image URL"
           />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Phone Number
+          </label>
+
+          <input
+            value={formData.phone}
+            required
+            name="phone"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="tel"
+            placeholder="Enter your phone number"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            College Name
+          </label>
+
+          <input
+            value={formData.college}
+            required
+            name="college"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+            type="text"
+            placeholder="Enter your college name"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Course
+          </label>
+
+          <select
+            value={formData.course}
+            required
+            name="course"
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500"
+          >
+            <option value="">Select Course</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="BBA">BBA</option>
+          </select>
         </div>
 
         <button className="w-full p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">

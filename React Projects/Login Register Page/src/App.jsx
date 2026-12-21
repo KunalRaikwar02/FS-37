@@ -17,7 +17,7 @@ const App = () => {
         </h1>
 
         <div className="flex justify-center mb-12">
-          <Register setUsers={setUsers} setToggle={setToggle} />
+          {toggle ? <Register setUsers={setUsers} setToggle={setToggle} /> : <Login setToggle={setToggle}/> }
         </div>
 
         <h2 className="text-2xl font-semibold text-gray-800 mb-6">

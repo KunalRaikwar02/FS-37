@@ -1,7 +1,6 @@
-
 import React from "react";
 
-const Usercard = ({ user }) => {
+const Usercard = ({ user, setToggle }) => {
   return (
     <div className="w-full sm:w-64 bg-white p-5 rounded-xl shadow-md border border-gray-200">
 
@@ -21,6 +20,19 @@ const Usercard = ({ user }) => {
         <p className="text-sm text-gray-500 mt-1 break-all">
           {user.email}
         </p>
+
+        <p className="text-sm text-gray-500 mt-2">
+          Phone: {user.phone}
+        </p>
+
+        <p className="text-sm text-gray-500 mt-2">
+          College: {user.college}
+        </p>
+
+        <p className="text-sm text-gray-500 mt-2">
+          Course: {user.course}
+        </p>
+
       </div>
 
       <button className="w-full mt-5 p-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition">
