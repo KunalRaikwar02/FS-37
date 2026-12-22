@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { nanoid } from "nanoid";
 
-const Form = ({ setUsers, setToggle, users }) => {
-
+const Form = ({ setUsers, setToggle, users, updatedData }) => {
   let {
     register,
     handleSubmit,
@@ -10,12 +10,24 @@ const Form = ({ setUsers, setToggle, users }) => {
     formState: { errors },
   } = useForm({
     mode: "onChange",
+    defaultValues: updatedData,
   });
 
   let formSubmit = (data) => {
-    let updatedUsers = [...users, data];
+
+    let updatedUsers;
+
+    if (updatedData) {
+      updatedUsers = users.map((val) => {
+         return val.id === updatedData.id ? { ...data, id: updatedData } : val;
+      })
+    } else {
+      updatedUsers = [...users, { ...data, id: nanoid() }];
+    }
+    
     setUsers(updatedUsers);
     localStorage.setItem("users", JSON.stringify(updatedUsers));
+
     reset();
     setToggle((prev) => !prev);
   };
@@ -29,13 +41,13 @@ const Form = ({ setUsers, setToggle, users }) => {
         className="w-90 flex flex-col gap-3 p-4 rounded border-2 border-black"
       >
         <input
-          {...register("name", { 
+          {...register("name", {
             required: "Name is required",
             pattern: {
-                value: /^\S.*$/,
-                message: "Blank spaces is not allowed"
-            }
-        })}
+              value: /^\S.*$/,
+              message: "Blank spaces is not allowed",
+            },
+          })}
           className="p-2 rounded outline-0 border boder-black"
           type="text"
           placeholder="Name"
@@ -43,13 +55,13 @@ const Form = ({ setUsers, setToggle, users }) => {
         {errors.name && <p className="text-red-600">{errors.name.message}</p>}
 
         <input
-          {...register("email", { 
-            required: "Email is required", 
+          {...register("email", {
+            required: "Email is required",
             pattern: {
-                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                message: "Please enter valid email "
-            }
-        })}
+              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+              message: "Please enter valid email ",
+            },
+          })}
           className="p-2 rounded outline-0 border boder-black"
           type="email"
           placeholder="Email"
@@ -71,8 +83,8 @@ const Form = ({ setUsers, setToggle, users }) => {
         )}
 
         <input
-          {...register("image", { 
-            required: "Image is required"
+          {...register("image", {
+            required: "Image is required",
           })}
           className="p-2 rounded outline-0 border boder-black"
           type="url"

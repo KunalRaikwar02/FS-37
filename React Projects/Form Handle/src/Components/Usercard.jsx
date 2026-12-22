@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Usercard = ({ user, setToggle }) => {
+const Usercard = ({ user, setToggle, deleteUser, setUpdatedData }) => {
   return (
     <div className='p-4 border border-black rounded flex flex-col gap-2 bg-black'>
         
@@ -15,8 +15,11 @@ const Usercard = ({ user, setToggle }) => {
       </div>
 
       <div className='flex justify-between gap-4'>
-        <button onClick={() => setToggle(prev => !prev)} className='bg-yellow-600 text-white py-1 px-2 rounded cursor-pointer'>Update</button>
-        <button className='bg-red-700 text-white py-1 px-2 rounded'>Delete</button>
+        <button onClick={() => {
+          setUpdatedData(user)
+          setToggle(prev => !prev)
+        }} className='bg-yellow-600 text-white py-1 px-2 rounded cursor-pointer'>Update</button>
+        <button onClick={() => deleteUser(user.id)} className='bg-red-700 text-white py-1 px-2 rounded'>Delete</button>
       </div>
     </div>
   )
