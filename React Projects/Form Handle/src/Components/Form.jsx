@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { set, useForm } from "react-hook-form";
 import { nanoid } from "nanoid";
 
-const Form = ({ setUsers, setToggle, users, updatedData }) => {
+const Form = ({ setUsers, setToggle, users, updatedData, setUpdatedData }) => {
   let {
     register,
     handleSubmit,
@@ -14,21 +14,29 @@ const Form = ({ setUsers, setToggle, users, updatedData }) => {
   });
 
   let formSubmit = (data) => {
-
-    let updatedUsers;
-
     if (updatedData) {
-      updatedUsers = users.map((val) => {
-         return val.id === updatedData.id ? { ...data, id: updatedData } : val;
-      })
+      // setUsers((prev) => {
+      //   return prev.map((val) => {
+      //     return val.id === updateData.id ? {...data} : val
+      //   })
+      // })
+
+      let updatedUsers = users.map((val) => {
+        return val.id === updatedData.id
+          ? { ...data, id: updatedData.id }
+          : val;
+      });
+
+      setUsers(updatedUsers);
+      localStorage.setItem("users", JSON.stringify(updatedUsers));
     } else {
-      updatedUsers = [...users, { ...data, id: nanoid() }];
+      let arr = [...users, { ...data, id: nanoid() }];
+      setUsers(arr);
+      localStorage.setItem("users", JSON.stringify(arr));
     }
-    
-    setUsers(updatedUsers);
-    localStorage.setItem("users", JSON.stringify(updatedUsers));
 
     reset();
+    setUpdatedData(null);
     setToggle((prev) => !prev);
   };
 

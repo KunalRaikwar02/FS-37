@@ -28,7 +28,7 @@ const App = () => {
         </div>
       ) : (
         <div className="flex justify-center items-center h-[70%]">
-          <Form setUsers={setUsers} setToggle={setToggle} users={users} updatedData={updatedData} />
+          <Form setUsers={setUsers} setToggle={setToggle} users={users} updatedData={updatedData} setUpdatedData={setUpdatedData} />
         </div>
       )}
     </div>
